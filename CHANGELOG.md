@@ -15,6 +15,11 @@
 - **Log redaction hardened** — default levels (`info`/`warn`/`error`) never carry conversation content or credentials: prompt lines no longer quoted in parse diagnostics, upstream error text and raw SSE frame detail moved to `debug`, and the ACP SDK's own WARN logging (which echoes full JSON-RPC error objects) capped at `error` unless explicitly enabled via `RUST_LOG`. Enforced by a canary e2e test.
 - Dependency bumps (Dependabot): `toml` 0.8 → 1.1, `rand` 0.8 → 0.10 (API migration included), `actions/checkout` v7, `upload-artifact` v7, `download-artifact` v8, `softprops/action-gh-release` v3. The release-only action bumps are first exercised by the next tagged release.
 
+### Security
+
+- Updated the lockfile for security advisories in transitive dependencies. `h2` 0.3 stays until the bridge moves to the next MUXI Rust SDK release.
+- CI runs with a read-only GitHub token.
+
 ## [0.1.0-alpha] — 2026-08-04
 
 Initial release. A standalone bridge presenting a remote MUXI formation as an Agent Client Protocol agent — ACP over stdio northbound, the MUXI Rust SDK (HTTPS + SSE) southbound.
