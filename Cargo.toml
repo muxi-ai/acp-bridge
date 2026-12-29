@@ -7,7 +7,7 @@ description = "ACP <-> MUXI bridge: presents a remote MUXI formation as an Agent
 repository = "https://github.com/muxi-ai/acp-bridge"
 
 [dependencies]
-agent-client-protocol = "2"
+agent-client-protocol = "5"
 muxi-rust = "1.20260713.0"
 tokio = { version = "1", features = ["full"] }
 tokio-util = "0.7"
